@@ -1,7 +1,3 @@
-# install
-
-## install gcc/g++ 7
-
 ```
 $ sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 
