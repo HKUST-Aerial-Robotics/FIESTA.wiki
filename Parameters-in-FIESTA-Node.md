@@ -9,10 +9,10 @@ There are two types of parameters in FIESTA. Some are inside the code, which nee
   - At [this line](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L9), choose whether to use probabilistic or deterministic occupancy grid map
   - At [these lines](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L10), choose whether to use array implementation, hash table implementation or hash table with blocks, and the number of voxels inside a block can be modified [here](https://github.com/hlx1996/FIESTA/blob/master/src/ESDFMap.cpp#L137), by parameters called `block_bit_` or `block_`, depends on whether the bitwise operations are used or not.
   - At [these lines](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L20), choose the configuration of the neighborhood by parameters `dirs_` and `num_dirs_`
-3. [parameters.cpp](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp)
-At [these lines](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp#L64) to modify two transformations, useful when you are using data set not captured by yourself.
-`T_D_B`: A static transformation from the dynamic to the base system that will be applied.
-`T_B_C`: A static transformation from the base to the sensor that will be applied.
+3. In [parameters.cpp](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp)
+  - At [these lines](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp#L64) to modify two transformations, useful when you are using data set not captured by yourself.
+  - `T_D_B`: A static transformation from the dynamic to the base system that will be applied.
+  - `T_B_C`: A static transformation from the base to the sensor that will be applied.
 
 # Written in the launch file
 ## Basic Parameters
