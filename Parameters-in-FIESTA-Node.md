@@ -24,19 +24,15 @@ There are two types of parameters in FIESTA. Some are inside the code, which nee
   - `lx`, `ly`, `lz`, `rx`, `ry`, `rz`: The border of the map
 
 ## Raycasting Parameters
-`min_ray_length`, `max_ray_length`: The minimum and the maximum distance of ray.
-`ray_cast_num_thread`: Threads used to be multi-thread. If the hash table is used, make sure the value is 0. In array implementation, 0 means no other thread. <- **This may have bugs now.**
+- `min_ray_length`, `max_ray_length`: The minimum and the maximum distance of ray.
+- `ray_cast_num_thread`: Threads used to be multi-thread. If the hash table is used, make sure the value is 0. In array implementation, 0 means no other thread. <- **This may have bugs now.**
 
 ## Probabilistic Occupancy Grid Map Parameters
-`p_hit`, `p_miss`, `p_min`, `p_max`, `p_occ`
-
-Inside the code probabilistic of occupancy is represented as Logit Probability, i.e. $logit(p) = \log\dfrac{p}{1 - p}$.
-
-If observed once, $p \leftarrow \min\{(p + p\_hit), p\_max\}$.
-
-If missed once, $p \leftarrow \max\{(p + p\_miss), p\_min\}$.
-
-The grid is considered occupied iff $p \geq p\_occ$.
+- Parameters are `p_hit`, `p_miss`, `p_min`, `p_max` and `p_occ`
+- Inside the code probabilistic of occupancy is represented as Logit Probability, i.e. $logit(p) = \log\dfrac{p}{1 - p}$.
+- If observed once, $p \leftarrow \min\{(p + p\_hit), p\_max\}$.
+- If missed once, $p \leftarrow \max\{(p + p\_miss), p\_min\}$.
+- The grid is considered occupied iff $p \geq p\_occ$.
 
 ## Global and Local Map
 - `global_map`: Determine everything, including local update, visualization, and remove the previous information.
@@ -59,4 +55,4 @@ The grid is considered occupied iff $p \geq p\_occ$.
 - `vis_lower_bound`, `vis_upper_bound`: The lower and upper bound of the Z-axis of the visualization of Occupancy Grid Map
 
 ## Subscribe source
-`depth`, `transform` represents depth map message and pose message respectively.
+- `depth`, `transform` represents depth map message and pose message respectively.
