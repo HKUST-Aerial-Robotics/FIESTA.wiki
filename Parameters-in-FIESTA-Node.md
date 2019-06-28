@@ -1,17 +1,24 @@
 There are two types of parameters in FIESTA. Some are inside the code, which needs to direct modify code and re-compile it. It is not a good manner and will be refined in the future. Others are written in the launch file, which can be easily modified to change the parameters.
 
 # Written Inside the code
-1. [test_fiesta.cpp](https://github.com/hlx1996/FIESTA/blob/master/test/test_fiesta.cpp)
-   - In [this line](https://github.com/hlx1996/FIESTA/blob/69245168aa25e9d37d6362ddbb3280f517b41493/test/test_fiesta.cpp#L6), you can choose the types of depth map message and pose message.
+1. In [test_fiesta.cpp](https://github.com/hlx1996/FIESTA/blob/master/test/test_fiesta.cpp)
+   - At [this line](https://github.com/hlx1996/FIESTA/blob/master/test/test_fiesta.cpp#L6), you can choose the types of depth map message and pose message.
   - Type of Depth Map Message is chosen from [`sensor_msgs::PointCloud2::ConstPtr`, `sensor_msgs::Image::ConstPtr`]
   - Type of Pose Message is chosen from [`geometry_msgs::PoseStamped::ConstPtr`, `nav_msgs::Odometry::ConstPtr`, `geometry_msgs::TransformStamped::ConstPtr`]
-2. [parameters.h](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h)
-  1. In [this line](), 
+2. In [parameters.h](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h)
+  1. At [this line](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L9), choose whether to use probabilistic or deterministic occupancy grid map
+  2. At [these lines](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L10), choose whether to use array implementation, hash table implementation or hash table with blocks, and the number of voxels inside a block can be modified [here](https://github.com/hlx1996/FIESTA/blob/master/src/ESDFMap.cpp#L137), by parameters called `block_bit_` or `block_`, depends on whether the bitwise operations are used or not.
+  3. At [these lines](https://github.com/hlx1996/FIESTA/blob/master/include/parameters.h#L20), choose the configuration of the neighborhood by parameters `dirs_` and `num_dirs_`
 
+3. [parameters.cpp](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp)
+At [these lines](https://github.com/hlx1996/FIESTA/blob/master/src/parameters.cpp#L64) to modify two transformations, useful when you are using data set not captured by yourself.
+`T_D_B`: A static transformation from the dynamic to the base system that will be applied.
+`T_B_C`: A static transformation from the base to the sensor that will be applied.
 
 # Written in the launch file
+## Basic Parameters
 - `resolution`: the resolution of Occupancy Grid Map & ESDF Map
-- `update_esdf_every_n_sec`: Update Frequency
+- `update_esdf_every_n_sec`: Update Frequency in seconds
 - If Hash Table implementation is used
   - `reserved_size`: Reserved Size of Hash Table, for I am using a vector-like array to implement a hash table
 - If Array implementation is used
@@ -21,7 +28,7 @@ There are two types of parameters in FIESTA. Some are inside the code, which nee
 `min_ray_length`, `max_ray_length`: The minimum and the maximum distance of ray.
 `ray_cast_num_thread`: Threads used to be multi-thread. If the hash table is used, make sure the value is 0. In array implementation, 0 means no other thread. <- **This may have bugs now.**
 
-# Parameters in Probabilistic Occupancy Grid Map
+## Probabilistic Occupancy Grid Map Parameters
 `p_hit`, `p_miss`, `p_min`, `p_max`, `p_occ`
 
 Inside the code probabilistic of occupancy is represented as Logit Probability, i.e. $logit(p) = \log\dfrac{p}{1 - p}$.
