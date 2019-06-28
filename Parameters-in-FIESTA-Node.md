@@ -2,8 +2,8 @@ There are two types of parameters in FIESTA. Some are inside the code, which nee
 
 # Written Inside the code
 1. [Here](https://github.com/hlx1996/FIESTA/blob/69245168aa25e9d37d6362ddbb3280f517b41493/test/test_fiesta.cpp#L6), you can choose the types of depth map message and pose message.
-Type of Depth Map Message is chosen from [`sensor_msgs::PointCloud2::ConstPtr`, `sensor_msgs::Image::ConstPtr`]
-Type of Pose Message is chosen from [`geometry_msgs::PoseStamped::ConstPtr`, `nav_msgs::Odometry::ConstPtr`, `geometry_msgs::TransformStamped::ConstPtr`]
+  - Type of Depth Map Message is chosen from [`sensor_msgs::PointCloud2::ConstPtr`, `sensor_msgs::Image::ConstPtr`]
+  - Type of Pose Message is chosen from [`geometry_msgs::PoseStamped::ConstPtr`, `nav_msgs::Odometry::ConstPtr`, `geometry_msgs::TransformStamped::ConstPtr`]
 
 
 # Written in the launch file
